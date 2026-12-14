@@ -1,0 +1,15 @@
+# Build & dependencies
+dist/
+node_modules/
+.astro/
+.cloudflare/
+.wrangler/
+
+# Local secrets & env
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# OS
+.DS_Store

@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Notes, proofs, projects, and software engineering.' } = Astro.props;
+const pathname = Astro.url.pathname;
+const fullTitle = title === 'baires.ai' ? 'baires.ai' : `${title} — baires.ai`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="baires.ai RSS" href="/rss.xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="site-title" href="/">baires.ai</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Posts</a>
+          <a href="/tags/" aria-current={pathname.startsWith('/tags') ? 'page' : undefined}>Tags</a>
+          <a href="/projects/" aria-current={pathname.startsWith('/projects') ? 'page' : undefined}>Projects</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>baires.ai</span>
+        <span>Built with Astro · Deployed on Cloudflare Workers</span>
+      </footer>
+    </div>
+  </body>
+</html>
